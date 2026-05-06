@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="/assets/media/favicon/classroom.png" />
+  <title>Home - Classroom</title>
+  <script>
+    Object.defineProperty(document, 'title', {
+      set: function() {},
+      get: function() { return 'Home - Classroom'; },
+      configurable: false
+    });
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      overflow: hidden;
+      height: 100%;
+      width: 100%;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0c0c11;
+      position: relative;
+    }
+
+    /* Clean static dark bg with soft depth glows */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 30% 40%, rgba(80,50,160,0.13) 0%, transparent 60%),
+        radial-gradient(ellipse at 72% 65%, rgba(20,60,120,0.10) 0%, transparent 55%);
+      animation: bgGlow 10s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes bgGlow {
+      0%   { opacity: 0.8; }
+      100% { opacity: 1; }
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 22px;
+      padding: 42px 38px 38px;
+      width: 100%;
+      max-width: 380px;
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      12%       { transform: translateX(-8px); }
+      25%       { transform: translateX(7px); }
+      38%       { transform: translateX(-5px); }
+      52%       { transform: translateX(4px); }
+      66%       { transform: translateX(-2px); }
+      80%       { transform: translateX(2px); }
+    }
+    .card.shake { animation: shake 0.4s ease; }
+
+    /* Header */
+    .card-header { text-align: center; display: flex; flex-direction: column; gap: 7px; }
+    .card-logo { font-size: 1.8rem; margin-bottom: 2px; }
+    .card-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.2px; }
+    .card-sub { font-size: 0.8rem; color: rgba(255,255,255,0.38); line-height: 1.4; }
+
+    /* Field */
+    .field { display: flex; flex-direction: column; gap: 7px; }
+
+    label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .input-wrapper { position: relative; }
+
+    input[type="password"],
+    input[type="text"] {
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(255,255,255,0.09);
+      border-radius: 11px;
+      padding: 13px 46px 13px 16px;
+      font-size: 1.1rem;
+      font-family: "Inter", monospace;
+      color: #fff;
+      letter-spacing: 4px;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+    input[type="password"]::placeholder,
+    input[type="text"]::placeholder {
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.18);
+      font-size: 1rem;
+    }
+    input:focus {
+      border-color: rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.09);
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.04);
+    }
+    input.invalid {
+      border-color: rgba(220,60,60,0.55) !important;
+      box-shadow: 0 0 0 3px rgba(220,60,60,0.10) !important;
+    }
+
+    /* Reveal toggle */
+    .reveal-btn {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      transition: color 0.2s;
+      line-height: 0;
+    }
+    .reveal-btn:hover { color: rgba(255,255,255,0.7); }
+
+    /* Char counter */
+    .char-row { display: flex; justify-content: flex-end; margin-top: 3px; }
+    .char-counter { font-size: 0.72rem; color: rgba(255,255,255,0.28); transition: color 0.2s; }
+    .char-counter.ready  { color: rgba(90,210,120,0.85); }
+    .char-counter.almost { color: rgba(255,195,70,0.80); }
+
+    /* Buttons */
+    .btn {
+      background: #fff;
+      color: #111;
+      border: none;
+      border-radius: 11px;
+      padding: 13px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .btn:hover  { background: #eee; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; transform: none; }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.09);
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.11); }
+
+    /* Error */
+    .error {
+      background: rgba(220,60,60,0.10);
+      border: 1px solid rgba(220,60,60,0.28);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: #ff8585;
+      text-align: center;
+      display: none;
+      line-height: 1.4;
+    }
+
+    /* Steps */
+    .step { display: none; flex-direction: column; gap: 16px; }
+    .step.active { display: flex; }
+
+    .passkey-icon { font-size: 2.2rem; text-align: center; }
+    .step-title { font-weight: 700; font-size: 0.97rem; text-align: center; margin-bottom: 3px; }
+    .info { font-size: 0.81rem; color: rgba(255,255,255,0.38); text-align: center; line-height: 1.55; }
+
+    .hint-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.80rem;
+      color: rgba(255,255,255,0.40);
+      line-height: 1.65;
+    }
+    .hint-box strong { color: rgba(255,255,255,0.82); }
+
+    .divider { border: none; border-top: 1px solid rgba(255,255,255,0.07); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-logo">✦</div>
+      <p class="card-title">Sign in to Star Proxy</p>
+      <p class="card-sub">Enter your 8-character access code to continue</p>
+    </div>
+
+    <div id="error" class="error"></div>
+
+    <!-- Step 1: Enter code -->
+    <div id="step-code" class="step active">
+      <div class="field">
+        <label>Access Code</label>
+        <div class="input-wrapper">
+          <input type="password" id="code-input" maxlength="8" placeholder="••••••••" autocomplete="off" />
+          <button type="button" class="reveal-btn" id="toggle-reveal" title="Show / hide code">
+            <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <div class="char-row">
+          <span class="char-counter" id="char-counter">0 / 8</span>
+        </div>
+      </div>
+      <button class="btn" id="btn-check-code">Continue</button>
+    </div>
+
+    <!-- Step 2a: Register passkey -->
+    <div id="step-register" class="step">
+      <div class="passkey-icon">🔑</div>
+      <div>
+        <p class="step-title">Create your passkey</p>
+        <p class="info">This code hasn't been claimed yet. Create a passkey to link it to your device.</p>
+      </div>
+      <div class="hint-box">
+        <strong>Windows Hello:</strong> When the popup appears, select <strong>"Use another device"</strong> or <strong>"More options"</strong>, then choose <strong>"This Windows device"</strong> and sign in with your PIN or fingerprint.
+      </div>
+      <button class="btn" id="btn-register">Create Passkey</button>
+      <button class="btn btn-secondary" id="btn-back-reg">← Back</button>
+    </div>
+
+    <!-- Step 2b: Authenticate -->
+    <div id="step-auth" class="step">
+      <div class="passkey-icon">🔐</div>
+      <div>
+        <p class="step-title">Verify with passkey</p>
+        <p class="info">Use your passkey to sign in — Google, Windows Hello, or any registered passkey.</p>
+      </div>
+      <div class="hint-box">
+        <strong>Windows Hello:</strong> When the popup appears, select <strong>"Use another device"</strong> or <strong>"More options"</strong>, then choose <strong>"This Windows device"</strong> and sign in with your PIN or fingerprint.
+      </div>
+      <button class="btn" id="btn-authenticate">Sign in with Passkey</button>
+      <hr class="divider" />
+      <button class="btn btn-secondary" id="btn-add-passkey">+ Add another passkey</button>
+      <button class="btn btn-secondary" id="btn-back-auth">← Back</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { startRegistration, startAuthentication } from "https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@13/+esm";
+
+    const card      = document.querySelector(".card");
+    const errorEl   = document.getElementById("error");
+    const stepCode  = document.getElementById("step-code");
+    const stepReg   = document.getElementById("step-register");
+    const stepAuth  = document.getElementById("step-auth");
+    const codeInput = document.getElementById("code-input");
+    const counter   = document.getElementById("char-counter");
+
+    let currentCode = "";
+
+    // Character counter
+    codeInput.addEventListener("input", () => {
+      const len = codeInput.value.length;
+      const rem = 8 - len;
+      if (len === 0) {
+        counter.textContent = "0 / 8";
+        counter.className = "char-counter";
+      } else if (len === 8) {
+        counter.textContent = "Ready ✓";
+        counter.className = "char-counter ready";
+      } else if (rem <= 2) {
+        counter.textContent = rem + " more";
+        counter.className = "char-counter almost";
+      } else {
+        counter.textContent = len + " / 8";
+        counter.className = "char-counter";
+      }
+      codeInput.classList.remove("invalid");
+    });
+
+    // Reveal toggle
+    const revealBtn = document.getElementById("toggle-reveal");
+    const eyeIcon   = document.getElementById("eye-icon");
+    let revealed = false;
+    const EYE_OPEN = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`;
+    const EYE_OFF  = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>`;
+
+    revealBtn.addEventListener("click", () => {
+      revealed = !revealed;
+      codeInput.type = revealed ? "text" : "password";
+      eyeIcon.innerHTML = revealed ? EYE_OFF : EYE_OPEN;
+    });
+
+    // Error + shake
+    function showError(msg) {
+      errorEl.textContent = msg;
+      errorEl.style.display = "block";
+      codeInput.classList.add("invalid");
+      card.classList.remove("shake");
+      void card.offsetWidth;
+      card.classList.add("shake");
+      card.addEventListener("animationend", () => card.classList.remove("shake"), { once: true });
+    }
+    function clearError() {
+      errorEl.style.display = "none";
+      codeInput.classList.remove("invalid");
+    }
+    function showStep(step) {
+      [stepCode, stepReg, stepAuth].forEach(s => s.classList.remove("active"));
+      step.classList.add("active");
+      clearError();
+    }
+
+    // Step 1: check code
+    document.getElementById("btn-check-code").addEventListener("click", async () => {
+      const code = codeInput.value.trim();
+      if (code.length !== 8) { showError("Code must be exactly 8 characters."); return; }
+      clearError();
+      try {
+        const res  = await fetch("/auth/check-code", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code }) });
+        const data = await res.json();
+        if (!res.ok) { showError(data.error || "Invalid code."); return; }
+        currentCode = code;
+        showStep(data.claimed ? stepAuth : stepReg);
+      } catch { showError("Network error. Please try again."); }
+    });
+
+    codeInput.addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("btn-check-code").click(); });
+
+    // Step 2a: register
+    document.getElementById("btn-register").addEventListener("click", async () => {
+      clearError();
+      const btn = document.getElementById("btn-register");
+      btn.disabled = true; btn.textContent = "Waiting for passkey…";
+      try {
+        const optRes = await fetch("/auth/register-options", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: currentCode }) });
+        if (!optRes.ok) { showError((await optRes.json()).error); return; }
+        const regResult = await startRegistration({ optionsJSON: await optRes.json() });
+        const verRes = await fetch("/auth/register-verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: currentCode, response: regResult }) });
+        if (!verRes.ok) { showError((await verRes.json()).error); return; }
+        window.location.href = "/";
+      } catch (err) { showError(err.message || "Passkey creation failed. Please try again."); }
+      finally { btn.disabled = false; btn.textContent = "Create Passkey"; }
+    });
+
+    // Step 2b: authenticate
+    document.getElementById("btn-authenticate").addEventListener("click", async () => {
+      clearError();
+      const btn = document.getElementById("btn-authenticate");
+      btn.disabled = true; btn.textContent = "Waiting for passkey…";
+      try {
+        const optRes = await fetch("/auth/auth-options", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: currentCode }) });
+        if (!optRes.ok) { showError((await optRes.json()).error); return; }
+        const authResult = await startAuthentication({ optionsJSON: await optRes.json() });
+        const verRes = await fetch("/auth/auth-verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: currentCode, response: authResult }) });
+        if (!verRes.ok) { showError((await verRes.json()).error); return; }
+        window.location.href = "/";
+      } catch (err) { showError(err.message || "Passkey sign-in failed. Please try again."); }
+      finally { btn.disabled = false; btn.textContent = "Sign in with Passkey"; }
+    });
+
+    // Add another passkey
+    document.getElementById("btn-add-passkey").addEventListener("click", async () => {
+      clearError();
+      const btn = document.getElementById("btn-add-passkey");
+      btn.disabled = true; btn.textContent = "Waiting for passkey…";
+      try {
+        const optRes = await fetch("/auth/register-options", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: currentCode }) });
+        if (!optRes.ok) { showError((await optRes.json()).error); return; }
+        const regResult = await startRegistration({ optionsJSON: await optRes.json() });
+        const verRes = await fetch("/auth/register-verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: currentCode, response: regResult }) });
+        if (!verRes.ok) { showError((await verRes.json()).error); return; }
+        window.location.href = "/";
+      } catch (err) { showError(err.message || "Passkey creation failed. Please try again."); }
+      finally { btn.disabled = false; btn.textContent = "+ Add another passkey"; }
+    });
+
+    document.getElementById("btn-back-reg").addEventListener("click", () => showStep(stepCode));
+    document.getElementById("btn-back-auth").addEventListener("click", () => showStep(stepCode));
+  </script>
+</body>
+</html>

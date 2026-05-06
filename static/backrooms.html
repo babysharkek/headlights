@@ -1,0 +1,36 @@
+<html>
+<head>
+<style type="text/css">#button {
+  display:none;
+}
+.imgb_vis {
+  animation: imgb-animation 7s linear;
+}
+@keyframes imgb-animation {
+  10% { transform: translateX(0); }
+  20% { transform: translateX(100px); }
+  90% { transform: translateX(100px); }
+  100% { transform: translateX(0); }
+}
+</style>
+<meta charset="utf-8">
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+<title>Backrooms</title>
+<link href="https://cdn.jsdelivr.net/gh/aKevbo/lumassets@39dcf72cfd3d38396758105fcd0a41ac651a0bc1/backrooms/TemplateData/style.css" rel="stylesheet">
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/gh/aKevbo/lumassets@39dcf72cfd3d38396758105fcd0a41ac651a0bc1/backrooms/TemplateData/UnityProgress.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/aKevbo/lumassets@39dcf72cfd3d38396758105fcd0a41ac651a0bc1/backrooms/Build/UnityLoader.js"></script>
+<script>
+  var gameInstance = UnityLoader.instantiate(
+    "gameContainer",
+    "https://cdn.jsdelivr.net/gh/aKevbo/lumassets@39dcf72cfd3d38396758105fcd0a41ac651a0bc1/backrooms/Build/WebGL.json",
+    { onProgress: UnityProgress }
+  );
+</script>
+<div class="webgl-content">
+  <div id="gameContainer" style="width: 100vw; height: 100vh; padding: 0px; margin: 0px; border: 0px; position: relative; background: url('https://cdn.jsdelivr.net/gh/aKevbo/lumassets@39dcf72cfd3d38396758105fcd0a41ac651a0bc1/backrooms/Build/WebGL.jpg') center center / cover;"></div>
+</div>
+<style>::-webkit-scrollbar { width: 0; }</style>
+</body>
+</html>

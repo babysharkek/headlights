@@ -1,0 +1,141 @@
+.material-symbols-outlined {
+   font-variation-settings:
+      "FILL" 0,
+      "wght" 400,
+      "GRAD" 0,
+      "opsz" 48;
+}
+
+.f-nav #icon-container {
+   display: flex;
+   align-items: center;
+}
+
+img {
+   width: 100%;
+   height: 100%;
+   padding-top: 5px;
+}
+
+.f-nav-container {
+   min-width: 5vw;
+   min-height: 10vh;
+   display: inline;
+}
+
+.f-nav {
+   top: 0;
+   letter-spacing: 2px;
+   font-size: 22px;
+   left: 0;
+   right: 0;
+   min-height: 60px;
+   padding: 0 25px;
+   box-sizing: border-box;
+   background-color: transparent;
+   border-bottom: none;
+   width: 100%;
+   margin: 0;
+   z-index: 100;
+   position: fixed;
+   display: flex;
+   align-items: center;
+   justify-content: flex-end;
+   padding-right: 40px;
+}
+
+.f-nav .icon:hover {
+   opacity: 0.8;
+}
+
+.f-nav .icon {
+   position: absolute;
+   float: left;
+   text-transform: uppercase;
+   font-size: 26px;
+   font-family: "Inter", sans-serif;
+   cursor: pointer;
+   color: var(--text-primary);
+   font-weight: 700;
+   margin-left: 5px;
+   font-style: normal;
+   text-decoration: none;
+   height: 5vh;
+   top: 18%;
+   left: 25px;
+   letter-spacing: 3px;
+}
+
+.f-nav-right {
+   display: flex;
+   align-items: center;
+   gap: 28px;
+   font-size: 15px;
+   color: var(--text-primary);
+   font-weight: 600;
+}
+
+.f-nav-right .navbar-link {
+   cursor: pointer;
+   color: var(--text-primary);
+   font-weight: 600;
+   font-family: "Inter", sans-serif;
+   font-style: normal;
+   text-decoration: none;
+   opacity: 0.75;
+   display: flex;
+   align-items: center;
+   gap: 7px;
+   padding: 6px 14px;
+   border-radius: 8px;
+   transition: background 0.2s, opacity 0.2s;
+   letter-spacing: 0.5px;
+}
+
+.f-nav-right .navbar-link:hover {
+   opacity: 1;
+   background: rgba(255, 255, 255, 0.08);
+}
+
+.navbar-icon {
+   margin-right: 0;
+}
+
+.navbar-link {
+   margin-right: 0;
+}
+
+
+@media (max-width: 768px) {
+   .f-nav {
+      flex-direction: column;
+      min-height: auto;
+      padding: 15px;
+      justify-content: center;
+      gap: 10px;
+   }
+
+   .f-nav .icon {
+      position: relative;
+      left: auto;
+      top: auto;
+      margin: 0;
+      margin-bottom: 10px;
+   }
+
+   .f-nav-right {
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+   }
+
+   .f-nav-right .navbar-link {
+      font-size: 14px;
+   }
+}
+
+@media (orientation: portrait) {
+   img {
+      height: 40px;
+   }
+}

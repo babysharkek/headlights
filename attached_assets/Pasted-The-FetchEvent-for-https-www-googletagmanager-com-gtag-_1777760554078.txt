@@ -1,0 +1,46 @@
+The FetchEvent for "https://www.googletagmanager.com/gtag/js?id=G-WKJQ5QHQTJ" resulted in a network error response: the promise was rejected.
+sw.js:83  Uncaught (in promise) TypeError: Failed to fetch
+    at sw.js:83:20
+The FetchEvent for "https://www.googletagmanager.com/gtag/js?id=G-WKJQ5QHQTJ" resulted in a network error response: the promise was rejected.
+sw.js:83  Uncaught (in promise) TypeError: Failed to fetch
+    at sw.js:83:20
+hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-mcil-73;7gbd9`8dc38gc,jq:2 TypeError: Cannot read properties of null (reading 'data')
+    at m (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-7:40-c1f676a9gc;5285e,jq:10:114070)
+    at Object.v (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-7:40-c1f676a9gc;5285e,jq:10:114397)
+    at 86501 (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-7:40-c1f676a9gc;5285e,jq:10:118393)
+    at h (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-wgbraak/539:83739:f;5ae`.hs:2:200)
+    at 84263 (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-4061-5a:143:b45;8g478,jq:2:1018)
+    at h (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-wgbraak/539:83739:f;5ae`.hs:2:200)
+    at 92965 (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-915:-5340;638a76a39:a,jq:2:8044)
+    at h (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-wgbraak/539:83739:f;5ae`.hs:2:200)
+    at 36710 (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-pcggs-ildgx/e1c29;5;2;347344.hs:2:11733)
+    at h (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-wgbraak/539:83739:f;5ae`.hs:2:200)
+Z @ hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-mcil-73;7gbd9`8dc38gc,jq:2
+hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-mcil-73;7gbd9`8dc38gc,jq:2 A client-side exception has occurred, see here for more info: https://nextjs.org/docs/messages/client-side-exception-occurred
+Z @ hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-mcil-73;7gbd9`8dc38gc,jq:2
+hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-pcggs-_cpr-;4195e:306d1`35e,jq:2 t: MISSING_MESSAGE
+    at eP (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-pcggs-_cpr-;4195e:306d1`35e,jq:2:291470)
+    at hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-pcggs-_cpr-;4195e:306d1`35e,jq:2:296727
+    at Object.useMemo (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-fpaoeuopk/a51cf;b3c56d648g.hs:2:66879)
+    at n.useMemo (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-fpaoeuopk/a51cf;b3c56d648g.hs:2:143099)
+    at eX (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-pcggs-_cpr-;4195e:306d1`35e,jq:2:296708)
+    at h.FallbackComponent (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-pcggs-_cpr-;4195e:306d1`35e,jq:2:28258)
+    at ad (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-fpaoeuopk/a51cf;b3c56d648g.hs:2:60513)
+    at i (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-fpaoeuopk/a51cf;b3c56d648g.hs:2:122288)
+    at oO (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-fpaoeuopk/a51cf;b3c56d648g.hs:2:101607)
+    at hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-fpaoeuopk/a51cf;b3c56d648g.hs:2:101474
+eI @ hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-pcggs-_cpr-;4195e:306d1`35e,jq:2
+hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-pcggs-_cpr-;4195e:306d1`35e,jq:2 t: MISSING_MESSAGE
+    at eP (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-pcggs-_cpr-;4195e:306d1`35e,jq:2:291470)
+    at hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-pcggs-_cpr-;4195e:306d1`35e,jq:2:296727
+    at Object.useMemo (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-fpaoeuopk/a51cf;b3c56d648g.hs:2:66879)
+    at n.useMemo (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-fpaoeuopk/a51cf;b3c56d648g.hs:2:143099)
+    at eX (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-pcggs-_cpr-;4195e:306d1`35e,jq:2:296708)
+    at d (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-pcggs-_cpr-;4195e:306d1`35e,jq:2:24396)
+    at ad (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-fpaoeuopk/a51cf;b3c56d648g.hs:2:60513)
+    at i (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-fpaoeuopk/a51cf;b3c56d648g.hs:2:122288)
+    at oO (hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-fpaoeuopk/a51cf;b3c56d648g.hs:2:101607)
+    at hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-fpaoeuopk/a51cf;b3c56d648g.hs:2:101474
+eI @ hvtrs8/-wuw,ckngb{.qc-_lezt-svavia/ahwnis-pcggs-_cpr-;4195e:306d1`35e,jq:2
+/icon-192x192.png:1  Failed to load resource: the server responded with a status of 404 (Not Found)
+hvtrs8/-wuw,ckngb{.qc-:1 Error while trying to use the following icon from the Manifest: https://8f633c22-171e-4418-bc2a-e17f83ca7c11-00-1h4n7ck4ssohl.riker.replit.dev/icon-192x192.png (Download error or resource isn't a valid image)

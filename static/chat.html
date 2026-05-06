@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" id="tab-favicon" href="/assets/media/favicon/classroom.png" />
+  <title id="t">Chat</title>
+  <link rel="stylesheet" href="/assets/css/global.css?v=6" />
+  <link rel="stylesheet" href="/assets/css/nav.css?v=03" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Username overlay */
+    #username-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    #username-overlay.hidden { display: none; }
+
+    .username-box {
+      background: var(--bg-secondary, #1e1e24);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 36px 32px;
+      width: 320px;
+      text-align: center;
+    }
+
+    .username-box h2 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary, #fff);
+      margin: 0 0 6px;
+    }
+
+    .username-box p {
+      font-size: 0.82rem;
+      color: var(--text-secondary, #9ca3af);
+      margin: 0 0 20px;
+    }
+
+    .username-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: var(--text-primary, #fff);
+      font-size: 0.95rem;
+      outline: none;
+      margin-bottom: 14px;
+      font-family: inherit;
+    }
+
+    .username-box input:focus {
+      border-color: rgba(124,111,255,0.6);
+    }
+
+    .username-box button {
+      width: 100%;
+      padding: 10px;
+      background: #7c6fff;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+
+    .username-box button:hover { background: #6457e8; }
+
+    /* Chat layout */
+    #chat-wrap {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      margin-top: 62px;
+      max-width: 700px;
+      width: 100%;
+      align-self: center;
+      padding: 20px 16px 0;
+      height: calc(100vh - 62px);
+    }
+
+    #chat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    #chat-header h1 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary, #fff);
+      margin: 0;
+    }
+
+    #chat-header .online-badge {
+      font-size: 0.75rem;
+      color: #22c55e;
+      background: rgba(34,197,94,0.12);
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    #messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 4px;
+      padding-bottom: 12px;
+    }
+
+    #messages::-webkit-scrollbar { width: 4px; }
+    #messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+
+    .msg {
+      display: flex;
+      flex-direction: column;
+      max-width: 72%;
+      animation: fadeUp 0.18s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg.own { align-self: flex-end; align-items: flex-end; }
+    .msg.other { align-self: flex-start; align-items: flex-start; }
+
+    .msg-meta {
+      font-size: 0.7rem;
+      color: var(--text-secondary, #6b7280);
+      margin-bottom: 3px;
+      padding: 0 4px;
+    }
+
+    .msg-bubble {
+      padding: 9px 14px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      word-break: break-word;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-primary, #fff);
+    }
+
+    .msg.own .msg-bubble {
+      background: #7c6fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.other .msg-bubble {
+      background: rgba(255,255,255,0.08);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-time {
+      font-size: 0.65rem;
+      color: var(--text-secondary, #6b7280);
+      margin-top: 3px;
+      padding: 0 4px;
+    }
+
+    /* Date divider */
+    .date-divider {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-secondary, #6b7280);
+      margin: 10px 0;
+      position: relative;
+    }
+
+    .date-divider::before, .date-divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 38%;
+      height: 1px;
+      background: rgba(255,255,255,0.07);
+    }
+
+    .date-divider::before { left: 0; }
+    .date-divider::after { right: 0; }
+
+    /* Input area */
+    #chat-input-area {
+      display: flex;
+      gap: 8px;
+      padding: 12px 0 20px;
+      align-items: flex-end;
+    }
+
+    #chat-input {
+      flex: 1;
+      padding: 10px 16px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.06);
+      color: var(--text-primary, #fff);
+      font-size: 0.92rem;
+      outline: none;
+      font-family: inherit;
+      resize: none;
+      max-height: 120px;
+      line-height: 1.4;
+    }
+
+    #chat-input:focus {
+      border-color: rgba(124,111,255,0.5);
+    }
+
+    #send-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #7c6fff;
+      border: none;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    #send-btn:hover { background: #6457e8; }
+    #send-btn:active { transform: scale(0.92); }
+
+    .change-name {
+      font-size: 0.72rem;
+      color: var(--text-secondary, #6b7280);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      margin-left: auto;
+      margin-bottom: 6px;
+      display: block;
+      text-align: right;
+    }
+
+    .change-name:hover { color: var(--text-primary, #fff); }
+  </style>
+</head>
+<body>
+  <div class="f-nav"></div>
+
+  <!-- Username prompt -->
+  <div id="username-overlay">
+    <div class="username-box">
+      <h2>Join the Chat</h2>
+      <p>Pick a username to start chatting</p>
+      <input id="username-input" type="text" maxlength="24" placeholder="Your username" autocomplete="off" />
+      <button id="join-btn">Join</button>
+    </div>
+  </div>
+
+  <!-- Chat UI -->
+  <div id="chat-wrap">
+    <div id="chat-header">
+      <h1><i class="fa-solid fa-comments" style="font-size:1rem;opacity:0.7;margin-right:6px;"></i>Live Chat</h1>
+      <div class="online-badge"><span class="live-dot"></span><span id="hdr-online">— online</span></div>
+    </div>
+
+    <span class="change-name" id="change-name-btn">Change username</span>
+
+    <div id="messages"></div>
+
+    <div id="chat-input-area">
+      <textarea id="chat-input" placeholder="Type a message…" rows="1" maxlength="500"></textarea>
+      <button id="send-btn" title="Send"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <script src="/assets/js/m1.js"></script>
+  <script src="./assets/mathematics/bundle.js?v=2025-04-15"></script>
+  <script src="./assets/mathematics/config.js?v=2025-04-15"></script>
+  <script>
+    let myUsername = localStorage.getItem("chatUsername") || "";
+    let lastDate = null;
+    let source = null;
+
+    // ── Username setup ──────────────────────────────────────────────────────────
+    const overlay = document.getElementById("username-overlay");
+    const usernameInput = document.getElementById("username-input");
+    const joinBtn = document.getElementById("join-btn");
+    const changeBtn = document.getElementById("change-name-btn");
+
+    function showOverlay() {
+      usernameInput.value = myUsername;
+      overlay.classList.remove("hidden");
+      setTimeout(() => usernameInput.focus(), 50);
+    }
+
+    function confirmUsername() {
+      const val = usernameInput.value.trim().slice(0, 24);
+      if (!val) return usernameInput.focus();
+      myUsername = val;
+      localStorage.setItem("chatUsername", myUsername);
+      overlay.classList.add("hidden");
+      startChat();
+    }
+
+    joinBtn.addEventListener("click", confirmUsername);
+    usernameInput.addEventListener("keydown", e => { if (e.key === "Enter") confirmUsername(); });
+    changeBtn.addEventListener("click", showOverlay);
+
+    if (myUsername) {
+      overlay.classList.add("hidden");
+      startChat();
+    }
+
+    // ── Chat logic ──────────────────────────────────────────────────────────────
+    const messagesEl = document.getElementById("messages");
+    const chatInput = document.getElementById("chat-input");
+    const sendBtn = document.getElementById("send-btn");
+
+    function formatTime(ts) {
+      const d = new Date(ts);
+      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function formatDate(ts) {
+      const d = new Date(ts);
+      const today = new Date();
+      if (d.toDateString() === today.toDateString()) return "Today";
+      const yesterday = new Date(today);
+      yesterday.setDate(today.getDate() - 1);
+      if (d.toDateString() === yesterday.toDateString()) return "Yesterday";
+      return d.toLocaleDateString([], { month: "short", day: "numeric" });
+    }
+
+    function appendMsg(msg, scrollToBottom = true) {
+      const msgDate = formatDate(msg.ts);
+      if (msgDate !== lastDate) {
+        const div = document.createElement("div");
+        div.className = "date-divider";
+        div.textContent = msgDate;
+        messagesEl.appendChild(div);
+        lastDate = msgDate;
+      }
+
+      const isOwn = msg.username === myUsername;
+      const wrap = document.createElement("div");
+      wrap.className = `msg ${isOwn ? "own" : "other"}`;
+
+      wrap.innerHTML = `
+        ${!isOwn ? `<div class="msg-meta">${escHtml(msg.username)}</div>` : ""}
+        <div class="msg-bubble">${escHtml(msg.message)}</div>
+        <div class="msg-time">${formatTime(msg.ts)}</div>
+      `;
+      messagesEl.appendChild(wrap);
+      if (scrollToBottom) messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function escHtml(str) {
+      return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function startChat() {
+      if (source) source.close();
+      lastDate = null;
+      messagesEl.innerHTML = "";
+
+      source = new EventSource("/api/chat/stream");
+
+      source.addEventListener("history", e => {
+        const msgs = JSON.parse(e.data);
+        msgs.forEach(m => appendMsg(m, false));
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      });
+
+      source.addEventListener("message", e => {
+        const msg = JSON.parse(e.data);
+        appendMsg(msg);
+      });
+
+      source.onerror = () => {};
+    }
+
+    async function sendMessage() {
+      const text = chatInput.value.trim();
+      if (!text || !myUsername) return;
+      chatInput.value = "";
+      chatInput.style.height = "auto";
+      try {
+        await fetch("/api/chat/send", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username: myUsername, message: text }),
+        });
+      } catch {}
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+    chatInput.addEventListener("keydown", e => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    // Auto-resize textarea
+    chatInput.addEventListener("input", () => {
+      chatInput.style.height = "auto";
+      chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + "px";
+    });
+
+    // Online counter
+    (function pollOnline() {
+      fetch("/api/online").then(r => r.json()).then(d => {
+        const el = document.getElementById("hdr-online");
+        if (el) el.textContent = d.count + " online";
+      }).catch(() => {});
+      setTimeout(pollOnline, 10000);
+    })();
+
+    // Heartbeat
+    setInterval(() => fetch("/api/heartbeat", { method: "POST" }).catch(() => {}), 30000);
+    fetch("/api/heartbeat", { method: "POST" }).catch(() => {});
+  </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" id="tab-favicon" href="/assets/media/favicon/classroom.png" />
+  <title>Home - Classroom</title>
+  <script>
+    Object.defineProperty(document, 'title', {
+      set: function() {},
+      get: function() { return 'Home - Classroom'; },
+      configurable: false
+    });
+  </script>
+  <link rel="stylesheet" href="/assets/css/global.css?v=6" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: var(--bg-c, #0f0f0f);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary, #fff);
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 36px 40px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      text-align: center;
+      max-width: 360px;
+      width: 90%;
+    }
+    .code {
+      font-size: 2.8rem;
+      font-weight: 200;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.85);
+      line-height: 1;
+    }
+    h1 {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.02em;
+    }
+    .divider {
+      width: 32px;
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+      margin: 4px 0;
+    }
+    p {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.5;
+    }
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      margin-top: 4px;
+    }
+    .form input,
+    .form textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(255,255,255,0.05);
+      color: var(--text-primary, #fff);
+      font-family: inherit;
+      font-size: 0.78rem;
+      outline: none;
+      resize: none;
+      transition: border-color 0.2s;
+    }
+    .form input::placeholder,
+    .form textarea::placeholder {
+      color: rgba(255,255,255,0.25);
+    }
+    .form input:focus,
+    .form textarea:focus {
+      border-color: rgba(255,255,255,0.2);
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.9);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover {
+      background: rgba(255,255,255,0.16);
+    }
+    .btn-ghost {
+      width: 100%;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: transparent;
+      color: rgba(255,255,255,0.35);
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover {
+      color: rgba(255,255,255,0.7);
+      border-color: rgba(255,255,255,0.18);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="code">404</div>
+    <h1>Page not found</h1>
+    <div class="divider"></div>
+    <p>Help us fix it — describe what happened below.</p>
+
+    <form action="https://api.web3forms.com/submit" method="POST" class="form">
+      <input type="hidden" name="access_key" value="8b69a5ca-adda-47de-9125-35f8dec322e7">
+      <input type="checkbox" name="botcheck" style="display:none;">
+      <input type="hidden" name="redirect" value="https://246126b1-34a6-487c-b3a3-1e4a774f1460-00-2cnidwr9koxem.spock.replit.dev/confirmed">
+      <input type="text" name="page_visited" placeholder="What page were you trying to reach?" required>
+      <textarea name="message" rows="2" placeholder="What caused the error?" required></textarea>
+      <button class="btn-primary" type="submit">Send report</button>
+      <button class="btn-ghost" type="button" onclick="window.location.href='/'">Go home</button>
+    </form>
+  </div>
+
+  <script src="/assets/js/index-3.js"></script>
+  <script src="/assets/mathematics/bundle.js?v=2025-04-15"></script>
+  <script src="/assets/mathematics/config.js?v=2025-04-15"></script>
+  <script src="/assets/js/m1.js"></script>
+</body>
+</html>
